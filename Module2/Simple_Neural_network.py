@@ -39,8 +39,9 @@ Y_test = to_categorical(y_test, NB_CLASSES)
 # 10 outputs
 # final stage is softmax
 model = Sequential()
-model.add(Dense(NB_CLASSES, input_shape=(RESHAPED,)))
-
+model.add(Dense(N_HIDDEN, input_shape=(RESHAPED,)))
+model.add(Activation('relu'))
+model.add(Dense(NB_CLASSES))
 model.add(Activation('softmax'))
 model.summary()
 #
